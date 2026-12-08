@@ -1,0 +1,30 @@
+badminton|Badminton|Badminton
+futsal|Futsal|Futsal
+hiking|Hiking|Mendaki
+gym|Gym|Gim
+yoga|Yoga|Yoga
+running|Running|Larian
+cycling|Cycling|Berbasikal
+swimming|Swimming|Berenang
+cafe|Café hopping|Lepak kafe
+mamak|Mamak sessions|Lepak mamak
+cooking|Cooking|Memasak
+baking|Baking|Membuat kek
+reading|Reading|Membaca
+journaling|Journaling|Menulis jurnal
+drawing|Drawing|Melukis
+photography|Photography|Fotografi
+music|Music|Muzik
+podcasts|Podcasts|Podcast
+films|Films|Filem
+anime|Anime|Anime
+kpop|K-pop|K-pop
+gaming|Gaming|Permainan video
+boardgames|Board games|Permainan papan
+chess|Chess|Catur
+coding|Coding|Pengaturcaraan
+languages|Languages|Bahasa
+volunteering|Volunteering|Sukarelawan
+thrifting|Thrifting|Bundle
+plants|Plants|Tanaman
+cats|Cats|Kucing

@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+!.env.example
+
+# Java backend: real AI key, build output, generated files
+backend/config.txt
+backend/out/
+backend/reports/
+backend/data/ai_log.txt

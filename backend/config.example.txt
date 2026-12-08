@@ -1,0 +1,9 @@
+# Copy this file to config.txt and paste your API key below.
+# config.txt is private: never commit it or put the key in source code.
+# Without a key, Friender still works and shows simple suggestions instead of AI ones.
+ANTHROPIC_API_KEY=paste-your-key-here
+
+# Optional: another server that speaks the Anthropic Messages API, and its model name.
+# Leave these out to use Anthropic's API with claude-opus-5-5.
+# ANTHROPIC_BASE_URL=https://api.ilmu.ai/anthropic
+# ANTHROPIC_MODEL=ilmu-glm-5.3

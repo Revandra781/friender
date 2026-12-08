@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Light only: the brief fixes a light #F4F6FA ground. Pairs checked with the WCAG formula. */
+/* static: the profile palettes are read through var() in inline styles, so they must always be emitted. */
+@theme static {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ground: #f4f6fa;
+  --color-card: #ffffff;
+  --color-ink: #121733;
+  --color-muted: #586079; /* 5.8:1 on ground */
+  --color-line: #e3e7ef; /* decorative dividers only */
+  --color-edge: #8a93a8; /* control borders, 3:1 on white */
+
+  --color-blue: #3046c5;
+  --color-blue-deep: #23359f;
+  --color-blue-soft: #e6eafb;
+  --color-coral: #f0715a; /* fills with ink text, never white text */
+  --color-coral-ink: #b23e2a;
+  --color-coral-soft: #fde7e2;
+  --color-green: #1d7a4b;
+  --color-green-soft: #e3f4ea;
+
+  /* Profile palettes: background, then shape colour */
+  --color-p0: #ffd8cc;
+  --color-p0s: #f0715a;
+  --color-p1: #d3e0ff;
+  --color-p1s: #3046c5;
+  --color-p2: #cfeedd;
+  --color-p2s: #1d7a4b;
+  --color-p3: #ffedb3;
+  --color-p3s: #c98a00;
+  --color-p4: #c8ecef;
+  --color-p4s: #127a84;
+  --color-p5: #ffd6e4;
+  --color-p5s: #c23b6a;
+  --color-p6: #efe3d0;
+  --color-p6s: #8a5a2b;
+
+  --radius-card: 20px;
+  --radius-control: 14px;
+  --shadow-card: 0 1px 2px rgb(18 23 51 / 0.05), 0 8px 24px -12px rgb(18 23 51 / 0.18);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  button:not(:disabled), [role="button"], a[href], label[for], select, summary, input[type="checkbox"], input[type="range"] {
+    cursor: pointer;
+  }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Campus pins on the Friends map (Leaflet divIcon). */
+  .pin {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    border: 3px solid #fff;
+    background: var(--color-blue);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 2px 8px rgb(20 24 40 / 0.3);
+  }
+  .pin-me { background: var(--color-coral-ink); }
+  .pin-sel { outline: 3px solid var(--color-ink); outline-offset: 1px; }
+
+  .btn, .btn-primary, .btn-quiet, .btn-coral {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-control)] px-5 font-semibold transition-[background-color,transform,box-shadow] duration-150 active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100;
+  }
+  .btn-primary { @apply bg-blue text-white hover:bg-blue-deep; }
+  .btn-quiet { @apply border border-edge bg-card text-ink hover:bg-ground; }
+  .btn-coral { @apply bg-coral text-ink hover:brightness-95; }
+  .btn-text { @apply inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 font-semibold text-blue hover:underline underline-offset-4; }
+  .field {
+    @apply block min-h-12 w-full rounded-[var(--radius-control)] border border-edge bg-card px-4 text-base text-ink placeholder:text-muted focus:border-blue focus:outline-3 focus:outline-blue/30 focus:outline-offset-0;
+  }
+  .label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+  .hint { @apply mt-1.5 text-sm text-muted; }
+  .err { @apply mt-1.5 text-sm font-medium text-coral-ink; }
+  .panel { @apply rounded-[var(--radius-card)] bg-card shadow-[var(--shadow-card)]; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

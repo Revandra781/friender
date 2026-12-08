@@ -1,0 +1,10 @@
+u-um|Universiti Malaya|UM|Kuala Lumpur|Kuala Lumpur|3.1209|101.6538|siswa.um.edu.my
+u-ukm|Universiti Kebangsaan Malaysia|UKM|Selangor|Bangi|2.93|101.7774|siswa.ukm.edu.my
+u-upm|Universiti Putra Malaysia|UPM|Selangor|Serdang|2.9996|101.7072|student.upm.edu.my
+u-uitm|Universiti Teknologi MARA|UiTM|Selangor|Shah Alam|3.0698|101.4996|student.uitm.edu.my
+u-taylors|Taylor's University|Taylor's|Selangor|Subang Jaya|3.064|101.6167|sd.taylors.edu.my
+u-sunway|Sunway University|Sunway|Selangor|Bandar Sunway|3.0674|101.6036|imail.sunway.edu.my
+u-monash|Monash University Malaysia|Monash|Selangor|Bandar Sunway|3.064|101.6007|student.monash.edu
+u-usm|Universiti Sains Malaysia|USM|Penang|Gelugor|5.356|100.3021|student.usm.my
+u-utm|Universiti Teknologi Malaysia|UTM|Johor|Skudai|1.5591|103.638|graduate.utm.my
+u-unimas|Universiti Malaysia Sarawak|UNIMAS|Sarawak|Kota Samarahan|1.4655|110.4285|siswa.unimas.my
